@@ -1,0 +1,177 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorldCup 2026 ELO Analyst - AI Agent</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Animated Background Shapes for Glassmorphism Depth -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="logo">
+          <h1>⚽ ELO Agent</h1>
+          <p>WorldCup 2026</p>
+        </div>
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+          <button class="nav-btn" data-view="chat">💬 Chat</button>
+          <button class="nav-btn" data-view="rankings">🏆 Rankings</button>
+          <button class="nav-btn" data-view="team">🔍 Team Details</button>
+          <button class="nav-btn" data-view="h2h">⚔️ Compare Teams</button>
+        </nav>
+        <div class="theme-toggle">
+          <button id="theme-btn">🌙 Dark Mode</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view active">
+          <div class="dashboard-hero">
+            <h2>Welcome to WorldCup 2026 ELO Agent</h2>
+            <p>Your AI-powered analytical tool for international football predictions and statistics.</p>
+          </div>
+          
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>Total Teams</h3>
+              <p id="dash-total-teams" class="stat-number">--</p>
+            </div>
+            <div class="stat-card">
+              <h3>Avg Rating</h3>
+              <p id="dash-avg-rating" class="stat-number">--</p>
+            </div>
+            <div class="stat-card">
+              <h3>Top Confederation</h3>
+              <p id="dash-top-confed" class="stat-number">--</p>
+            </div>
+          </div>
+
+          <div class="dashboard-podium">
+            <h3>Top 3 Ranked Teams</h3>
+            <div id="podium-container" class="podium-container">
+              <div class="loading">Loading Top Teams...</div>
+            </div>
+          </div>
+
+          <div class="dashboard-actions">
+            <div class="action-card" onclick="document.querySelector('[data-view=\'chat\']').click()">
+              <h3>💬 Ask the AI</h3>
+              <p>Get match predictions and detailed analysis from our Agent.</p>
+            </div>
+            <div class="action-card" onclick="document.querySelector('[data-view=\'h2h\']').click()">
+              <h3>⚔️ Compare Teams</h3>
+              <p>Simulate a head-to-head matchup to find out who will win.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chat View -->
+        <section id="chat-view" class="view">
+          <div class="chat-header">
+            <div class="agent-status-badge">
+              <span id="status-dot" class="status-dot fallback"></span>
+              <span id="status-text">Using Gemini Fallback</span>
+            </div>
+            <h2>AI Chat Assistant</h2>
+            <p>Ask me about teams, predictions, or statistics</p>
+          </div>
+          <div class="chat-box">
+            <div id="messages" class="messages"></div>
+            <div class="input-group">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="E.g., 'Who will win between France and Argentina?'"
+                autocomplete="off"
+              />
+              <button id="send-btn">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rankings View -->
+        <section id="rankings-view" class="view">
+          <div class="rankings-header">
+            <h2>🏆 World Cup 2026 Rankings</h2>
+            <p>All Teams by ELO Rating</p>
+          </div>
+          <div class="rankings-container">
+            <div id="rankings-list" class="rankings-table">
+              <div class="loading">Loading rankings...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Details View -->
+        <section id="team-view" class="view">
+          <div class="team-header">
+            <h2>🔍 Team Details</h2>
+            <div class="team-search">
+              <input
+                type="text"
+                id="team-search"
+                placeholder="Search team name (e.g., France, Argentina)"
+                autocomplete="off"
+              />
+              <button id="team-search-btn">Search</button>
+            </div>
+          </div>
+          <div id="team-details" class="team-content">
+            <p class="placeholder">Enter a team name to see details</p>
+          </div>
+        </section>
+
+        <!-- Head to Head View -->
+        <section id="h2h-view" class="view">
+          <div class="h2h-header">
+            <h2>⚔️ Head to Head Comparison</h2>
+            <p>Compare two teams and see win probabilities</p>
+          </div>
+          <div class="h2h-container">
+            <div class="h2h-inputs">
+              <div class="input-field">
+                <label>Team 1</label>
+                <input
+                  type="text"
+                  id="team1-input"
+                  placeholder="Enter team name"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="vs-text">VS</div>
+              <div class="input-field">
+                <label>Team 2</label>
+                <input
+                  type="text"
+                  id="team2-input"
+                  placeholder="Enter team name"
+                  autocomplete="off"
+                />
+              </div>
+              <button id="compare-btn">Compare</button>
+            </div>
+            <div id="h2h-result" class="h2h-result">
+              <p class="placeholder">Enter two team names to compare</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
